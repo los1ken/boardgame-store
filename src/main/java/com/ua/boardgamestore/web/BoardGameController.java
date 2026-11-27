@@ -4,6 +4,7 @@ import com.ua.boardgamestore.service.BoardGameService;
 import com.ua.boardgamestore.web.dto.BoardGameCardDto;
 import com.ua.boardgamestore.web.dto.BoardGameDetailDto;
 import com.ua.boardgamestore.web.dto.BoardGameRequest;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -41,12 +42,12 @@ public class BoardGameController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public BoardGameDetailDto create(@RequestBody BoardGameRequest request) {
+    public BoardGameDetailDto create(@Valid @RequestBody BoardGameRequest request) {
         return boardGameService.create(request);
     }
 
     @PutMapping("/{id}")
-    public BoardGameDetailDto update(@PathVariable Long id, @RequestBody BoardGameRequest request) {
+    public BoardGameDetailDto update(@PathVariable Long id, @Valid @RequestBody BoardGameRequest request) {
         return boardGameService.update(id, request);
     }
 

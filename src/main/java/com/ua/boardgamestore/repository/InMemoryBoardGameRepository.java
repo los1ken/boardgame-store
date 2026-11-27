@@ -22,6 +22,13 @@ public class InMemoryBoardGameRepository implements BoardGameRepository {
     }
 
     @Override
+    public List<BoardGame> findByGenre(String genre) {
+        return storage.values().stream()
+                .filter(game -> genre.equalsIgnoreCase(game.getGenre()))
+                .toList();
+    }
+
+    @Override
     public Optional<BoardGame> findById(Long id) {
         return Optional.ofNullable(storage.get(id));
     }
@@ -33,5 +40,10 @@ public class InMemoryBoardGameRepository implements BoardGameRepository {
         }
         storage.put(boardGame.getId(), boardGame);
         return boardGame;
+    }
+
+    @Override
+    public boolean deleteById(Long id) {
+        return storage.remove(id) != null;
     }
 }

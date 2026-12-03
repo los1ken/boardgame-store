@@ -17,6 +17,12 @@ public class GlobalExceptionHandler {
         return new ErrorResponse(404, "Not Found", ex.getMessage(), List.of());
     }
 
+    @ExceptionHandler(ReviewNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ErrorResponse handleReviewNotFound(ReviewNotFoundException ex) {
+        return new ErrorResponse(404, "Not Found", ex.getMessage(), List.of());
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public ErrorResponse handleValidation(MethodArgumentNotValidException ex) {

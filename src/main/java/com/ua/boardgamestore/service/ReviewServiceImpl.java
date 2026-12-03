@@ -2,6 +2,7 @@ package com.ua.boardgamestore.service;
 
 import com.ua.boardgamestore.domain.Review;
 import com.ua.boardgamestore.exception.BoardGameNotFoundException;
+import com.ua.boardgamestore.exception.ReviewNotFoundException;
 import com.ua.boardgamestore.repository.BoardGameRepository;
 import com.ua.boardgamestore.repository.mongo.ReviewRepository;
 import com.ua.boardgamestore.web.dto.ReviewDto;
@@ -35,6 +36,14 @@ public class ReviewServiceImpl implements ReviewService {
         requireGame(gameId);
         Review review = new Review(gameId, request.author(), request.rating(), request.text(), Instant.now());
         return toDto(reviewRepository.save(review));
+    }
+
+    @Override
+    public void delete(String reviewId) {
+        if (!reviewRepository.existsById(reviewId)) {
+            throw new ReviewNotFoundException(reviewId);
+        }
+        reviewRepository.deleteById(reviewId);
     }
 
     private void requireGame(Long gameId) {

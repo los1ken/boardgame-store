@@ -85,4 +85,12 @@ curl http://localhost:8080/api/board-games/1/reviews
 curl -i -X POST http://localhost:8080/api/board-games/1/reviews \
   -H "Content-Type: application/json" \
   -d '{"author":"Олена","rating":5,"text":"Чудова гра для компанії!"}'
+
+# некоректний рейтинг — очікується 400
+curl -i -X POST http://localhost:8080/api/board-games/1/reviews \
+  -H "Content-Type: application/json" \
+  -d '{"author":"Олена","rating":9,"text":"Текст"}'
+
+# видалення відгуку — очікується 204, повторне — 404
+curl -i -X DELETE http://localhost:8080/api/reviews/<reviewId>
 ```

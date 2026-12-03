@@ -5,6 +5,8 @@ import com.ua.boardgamestore.web.dto.ReviewDto;
 import com.ua.boardgamestore.web.dto.ReviewRequest;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -16,7 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/board-games/{gameId}/reviews")
+@RequestMapping("/api")
 public class ReviewController {
 
     private final ReviewService reviewService;
@@ -25,14 +27,20 @@ public class ReviewController {
         this.reviewService = reviewService;
     }
 
-    @GetMapping
+    @GetMapping("/board-games/{gameId}/reviews")
     public List<ReviewDto> list(@PathVariable Long gameId) {
         return reviewService.findByGameId(gameId);
     }
 
-    @PostMapping
+    @PostMapping("/board-games/{gameId}/reviews")
     @ResponseStatus(HttpStatus.CREATED)
     public ReviewDto create(@PathVariable Long gameId, @Valid @RequestBody ReviewRequest request) {
         return reviewService.create(gameId, request);
+    }
+
+    @DeleteMapping("/reviews/{reviewId}")
+    public ResponseEntity<Void> delete(@PathVariable String reviewId) {
+        reviewService.delete(reviewId);
+        return ResponseEntity.noContent().build();
     }
 }

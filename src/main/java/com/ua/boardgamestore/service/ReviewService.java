@@ -10,4 +10,6 @@ public interface ReviewService {
     List<ReviewDto> findByGameId(Long gameId);
 
     ReviewDto create(Long gameId, ReviewRequest request);
+
+    void delete(String reviewId);
 }

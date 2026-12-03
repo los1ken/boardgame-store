@@ -16,6 +16,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import java.math.BigDecimal;
 
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -56,12 +57,14 @@ class ReviewApiIntegrationTest extends AbstractIntegrationTest {
         return objectMapper.readTree(body).get("id").asLong();
     }
 
-    private void givenReview(long gameId, String author, int rating) throws Exception {
-        mockMvc.perform(post("/api/board-games/" + gameId + "/reviews")
+    private String givenReview(long gameId, String author, int rating) throws Exception {
+        String body = mockMvc.perform(post("/api/board-games/" + gameId + "/reviews")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(
                                 new ReviewRequest(author, rating, "Текст відгуку"))))
-                .andExpect(status().isCreated());
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString();
+        return objectMapper.readTree(body).get("id").asText();
     }
 
     @Test
@@ -89,6 +92,23 @@ class ReviewApiIntegrationTest extends AbstractIntegrationTest {
         mockMvc.perform(get("/api/board-games/" + second + "/reviews"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(0));
+    }
+
+    @Test
+    void deleteReview_removesDocumentAndSecondDeleteReturns404() throws Exception {
+        long gameId = givenGame("Catan");
+        String reviewId = givenReview(gameId, "Гравець", 5);
+
+        mockMvc.perform(delete("/api/reviews/" + reviewId))
+                .andExpect(status().isNoContent());
+
+        mockMvc.perform(get("/api/board-games/" + gameId + "/reviews"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(0));
+
+        mockMvc.perform(delete("/api/reviews/" + reviewId))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.status").value(404));
     }
 
     @Test

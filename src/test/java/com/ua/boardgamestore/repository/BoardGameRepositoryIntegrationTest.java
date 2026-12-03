@@ -48,6 +48,27 @@ class BoardGameRepositoryIntegrationTest extends AbstractIntegrationTest {
     }
 
     @Test
+    void searchPage_twentyFiveRowsPageSizeTenHasThreePages() {
+        for (int i = 1; i <= 25; i++) {
+            repository.save(game("Гра " + i, i % 2 == 0 ? "Стратегія" : "Дедукція",
+                    (100 + i) + ".00"));
+        }
+
+        Page<BoardGame> first = repository.searchPage(null,
+                PageRequest.of(0, 10, Sort.by("title")));
+        Page<BoardGame> second = repository.searchPage(null,
+                PageRequest.of(1, 10, Sort.by("title")));
+        Page<BoardGame> third = repository.searchPage(null,
+                PageRequest.of(2, 10, Sort.by("title")));
+
+        assertThat(first.getContent()).hasSize(10);
+        assertThat(first.getTotalElements()).isEqualTo(25);
+        assertThat(first.getTotalPages()).isEqualTo(3);
+        assertThat(second.getContent()).hasSize(10);
+        assertThat(third.getContent()).hasSize(5);
+    }
+
+    @Test
     void searchPage_filtersByGenreFragmentIgnoringCase() {
         repository.save(game("Catan", "Стратегія", "1899.00"));
         repository.save(game("Azul", "Абстрактна", "1499.00"));

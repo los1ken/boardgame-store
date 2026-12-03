@@ -46,10 +46,11 @@ curl -i -X DELETE http://localhost:8080/api/board-games/2
 curl -i http://localhost:8080/api/board-games/999
 ```
 
-## Пагінація з фільтром і сортуванням
+## Пагінація з фільтром і сортуванням — дві різні сторінки
 
 ```bash
 curl "http://localhost:8080/api/board-games/page?page=0&size=5&sort=price&direction=asc&genre=Стратегія"
+curl "http://localhost:8080/api/board-games/page?page=1&size=5&sort=price&direction=asc&genre=Стратегія"
 ```
 
 Відповідь містить `content`, `page`, `size`, `totalElements`, `totalPages`.

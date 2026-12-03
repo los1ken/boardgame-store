@@ -79,6 +79,25 @@ class BoardGameApiIntegrationTest extends AbstractIntegrationTest {
     }
 
     @Test
+    void searchEndpoint_usesFullTextWholeWords() throws Exception {
+        givenGame("Catan", "Стратегія", "1899.00");
+        givenGame("Azul", "Абстрактна", "1499.00");
+
+        mockMvc.perform(get("/api/board-games/search").param("q", "Catan"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].title").value("Catan"));
+
+        mockMvc.perform(get("/api/board-games/search").param("q", "Cat"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(0));
+
+        mockMvc.perform(get("/api/board-games/search").param("q", "Catan Azul"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(0));
+    }
+
+    @Test
     void pageEndpoint_returnsPageMetadataAndSortsByPrice() throws Exception {
         givenGame("Дорога", "Стратегія", "3000.00");
         givenGame("Дешева", "Стратегія", "500.00");

@@ -67,3 +67,22 @@ curl "http://localhost:8080/api/board-games/discounted/page?page=0&size=5&sort=p
 ```bash
 curl "http://localhost:8080/api/board-games/count?genre=Стратегія"
 ```
+
+## Повнотекстовий пошук (PostgreSQL FTS)
+
+```bash
+curl "http://localhost:8080/api/board-games/search?q=Catan"
+curl "http://localhost:8080/api/board-games/search?q=стратегія"
+```
+
+## Відгуки в MongoDB
+
+```bash
+# перелік відгуків (найновіші спершу)
+curl http://localhost:8080/api/board-games/1/reviews
+
+# створення відгуку — очікується 201, або 404 якщо гри немає
+curl -i -X POST http://localhost:8080/api/board-games/1/reviews \
+  -H "Content-Type: application/json" \
+  -d '{"author":"Олена","rating":5,"text":"Чудова гра для компанії!"}'
+```

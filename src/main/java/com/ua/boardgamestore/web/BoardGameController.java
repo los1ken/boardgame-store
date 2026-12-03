@@ -41,6 +41,11 @@ public class BoardGameController {
         return boardGameService.findAll(genre);
     }
 
+    @GetMapping("/search")
+    public List<BoardGameCardDto> search(@RequestParam String q) {
+        return boardGameService.search(q);
+    }
+
     @GetMapping("/page")
     public PageDto<BoardGameCardDto> page(
             @RequestParam(required = false) String genre,

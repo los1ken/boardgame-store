@@ -37,6 +37,11 @@ public class JpaBoardGameRepositoryAdapter implements BoardGameRepository {
     }
 
     @Override
+    public List<BoardGame> searchFullText(String query) {
+        return jpa.searchFullText(query);
+    }
+
+    @Override
     public List<DiscountedRow> findDiscounted() {
         return jpa.findDiscounted().stream().map(JpaBoardGameRepositoryAdapter::toRow).toList();
     }

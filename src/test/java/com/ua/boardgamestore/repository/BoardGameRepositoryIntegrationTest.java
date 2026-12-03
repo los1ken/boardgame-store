@@ -80,6 +80,18 @@ class BoardGameRepositoryIntegrationTest extends AbstractIntegrationTest {
     }
 
     @Test
+    void searchFullText_matchesWholeWordsAndRequiresAllTerms() {
+        repository.save(game("Catan", "Стратегія", "1899.00"));
+        repository.save(game("Azul", "Абстрактна", "1499.00"));
+
+        assertThat(repository.searchFullText("Catan"))
+                .extracting(BoardGame::getTitle)
+                .containsExactly("Catan");
+        assertThat(repository.searchFullText("Cat")).isEmpty();
+        assertThat(repository.searchFullText("Catan Azul")).isEmpty();
+    }
+
+    @Test
     void discountedView_returnsOnlyCheapGamesSortedByPrice() {
         repository.save(game("Catan", "Стратегія", "1899.00"));
         repository.save(game("Azul", "Абстрактна", "1499.00"));

@@ -11,8 +11,11 @@ Backend магазину настільних ігор на Spring Boot 3.4.13, 
 | `GET` | `/api/board-games/page` | пагінація, фільтр і сортування |
 | `GET` | `/api/board-games/discounted` | знижки з представлення БД |
 | `GET` | `/api/board-games/discounted/page` | пагінація знижок |
+| `GET` | `/api/board-games/search?q=...` | повнотекстовий пошук PostgreSQL |
 | `GET` | `/api/board-games/count?genre=...` | підрахунок через функцію БД |
 | `GET` | `/api/board-games/{id}` | гра з повними деталями |
+| `GET` | `/api/board-games/{id}/reviews` | відгуки гри з MongoDB |
+| `POST` | `/api/board-games/{id}/reviews` | додати відгук, `201` або `404` |
 | `POST` | `/api/board-games` | створення гри, `201` |
 | `PUT` | `/api/board-games/{id}` | оновлення гри, `200` або `404` |
 | `DELETE` | `/api/board-games/{id}` | видалення гри, `204` або `404` |
@@ -46,14 +49,23 @@ Backend магазину настільних ігор на Spring Boot 3.4.13, 
   - `001-create-board-games.yaml` — таблиця `board_games`;
   - `002-seed-board-games.yaml` — перші 12 ігор;
   - `003-view-and-function.yaml` — представлення `board_games_discounted` і функція `count_board_games_by_genre(text)`;
-  - `004-seed-more-board-games.yaml` — ще 12 ігор (усього 24) і `restart with 25` для identity.
+  - `004-seed-more-board-games.yaml` — ще 12 ігор (усього 24) і `restart with 25` для identity;
+  - `005-fts-search-vector.yaml` — колонка `search_vector tsvector`, GIN-індекс і тригер оновлення.
 - Файли changeSet-ів не можна редагувати після застосування: Liquibase зберігає контрольні суми й падає з `checksum mismatch`. Зміни оформлюються новим changeSet-ом.
-- Інтеграційні тести піднімають власний PostgreSQL через Testcontainers, тому локальна БД для `./mvnw test` не потрібна.
+- Інтеграційні тести піднімають власні PostgreSQL і MongoDB через Testcontainers, тому локальні БД для `./mvnw test` не потрібні.
+
+## Повнотекстовий пошук і MongoDB (ПЗ 2.4)
+
+- FTS: `search_vector` заповнюється з `title` + `description` через `to_tsvector('simple', ...)`, оновлюється тригером; пошук іде нативним запитом із `plainto_tsquery` та `ts_rank`.
+- Пошук шукає **за словами**, а не підрядком: `Catan` знаходиться, `Cat` — ні; кілька слів у запиті звужують результат (логічне «І»).
+- Відгуки зберігаються в MongoDB (`reviews`), бо це гнучкі документи; ігри лишаються в PostgreSQL — polyglot persistence.
+- Між сховищами немає зовнішнього ключа: сервіс відгуків сам перевіряє існування гри в PostgreSQL і повертає `404`.
+- Векторний пошук `pgvector` — оглядово, у межах ПЗ 2.4 не реалізовувався.
 
 ## Запуск
 
 ```bash
-docker compose up -d postgres
+docker compose up -d postgres mongo
 JAVA_HOME=$(/usr/libexec/java_home -v 21) ./mvnw spring-boot:run
 JAVA_HOME=$(/usr/libexec/java_home -v 21) ./mvnw test
 ```

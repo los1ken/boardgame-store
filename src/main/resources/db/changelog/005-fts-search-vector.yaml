@@ -1,0 +1,29 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-fts-search-vector
+      author: los1ken
+      changes:
+        - sql:
+            sql: "alter table board_games add column search_vector tsvector"
+        - sql:
+            sql: |
+              update board_games
+              set search_vector = to_tsvector('simple',
+                  coalesce(title, '') || ' ' || coalesce(description, ''))
+        - sql:
+            sql: "create index idx_board_games_search_vector on board_games using gin (search_vector)"
+        - sql:
+            splitStatements: false
+            sql: |
+              create or replace function board_games_search_vector_update() returns trigger as $$
+              begin
+                new.search_vector := to_tsvector('simple',
+                    coalesce(new.title, '') || ' ' || coalesce(new.description, ''));
+                return new;
+              end;
+              $$ language plpgsql;
+        - sql:
+            sql: |
+              create trigger trg_board_games_search_vector
+              before insert or update of title, description on board_games
+              for each row execute function board_games_search_vector_update()

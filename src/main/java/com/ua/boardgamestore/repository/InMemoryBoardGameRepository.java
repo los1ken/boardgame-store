@@ -46,6 +46,18 @@ public class InMemoryBoardGameRepository implements BoardGameRepository {
     }
 
     @Override
+    public List<BoardGame> searchFullText(String query) {
+        List<String> words = java.util.Arrays.stream(query.toLowerCase().split("\\s+"))
+                .filter(word -> !word.isBlank())
+                .toList();
+        return storage.values().stream()
+                .filter(game -> words.stream().allMatch(word ->
+                        (game.getTitle() + " " + game.getDescription()).toLowerCase().contains(word)))
+                .sorted(Comparator.comparing(BoardGame::getId))
+                .toList();
+    }
+
+    @Override
     public List<DiscountedRow> findDiscounted() {
         return discounted().stream()
                 .map(game -> new DiscountedRow(game.getId(), game.getTitle(), game.getPublisher(),

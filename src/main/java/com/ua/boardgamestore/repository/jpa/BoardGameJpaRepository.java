@@ -24,6 +24,13 @@ public interface BoardGameJpaRepository extends JpaRepository<BoardGame, Long> {
     Page<BoardGame> searchPage(@Param("genrePattern") String genrePattern, Pageable pageable);
 
     @Query(value = """
+            select * from board_games
+            where search_vector @@ plainto_tsquery('simple', :q)
+            order by ts_rank(search_vector, plainto_tsquery('simple', :q)) desc, id
+            """, nativeQuery = true)
+    List<BoardGame> searchFullText(@Param("q") String query);
+
+    @Query(value = """
             select id, title, publisher, price, min_players, max_players, image_url
             from board_games_discounted
             order by price

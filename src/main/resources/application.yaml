@@ -22,5 +22,10 @@ spring:
           time_zone: UTC
     open-in-view: false
 
+  data:
+    mongodb:
+      uri: ${SPRING_DATA_MONGODB_URI:mongodb://localhost:27017/boardgame}
+      auto-index-creation: true
+
 server:
   port: 8080

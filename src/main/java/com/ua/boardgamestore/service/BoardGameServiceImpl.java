@@ -42,6 +42,16 @@ public class BoardGameServiceImpl implements BoardGameService {
     }
 
     @Override
+    public List<BoardGameCardDto> search(String query) {
+        if (query == null || query.isBlank()) {
+            return List.of();
+        }
+        return repository.searchFullText(query).stream()
+                .map(mapper::toCard)
+                .toList();
+    }
+
+    @Override
     public List<BoardGameCardDto> findDiscounted() {
         return repository.findDiscounted().stream()
                 .map(this::toCard)

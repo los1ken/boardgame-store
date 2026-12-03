@@ -15,6 +15,8 @@ public interface BoardGameRepository {
 
     Page<BoardGame> searchPage(String genre, Pageable pageable);
 
+    List<BoardGame> searchFullText(String query);
+
     List<DiscountedRow> findDiscounted();
 
     Page<DiscountedRow> findDiscountedPage(Pageable pageable);

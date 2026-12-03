@@ -13,6 +13,8 @@ public interface BoardGameService {
 
     PageDto<BoardGameCardDto> findPage(String genre, Pageable pageable);
 
+    List<BoardGameCardDto> search(String query);
+
     List<BoardGameCardDto> findDiscounted();
 
     PageDto<BoardGameCardDto> findDiscountedPage(Pageable pageable);

@@ -138,6 +138,19 @@ class BoardGameControllerTest {
     }
 
     @Test
+    void update_valid_returns200() throws Exception {
+        when(boardGameService.update(any(), any(BoardGameRequest.class))).thenReturn(detail(1L, "Мафія"));
+
+        mockMvc.perform(put("/api/board-games/1")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(VALID_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(1))
+                .andExpect(jsonPath("$.title").value("Мафія"))
+                .andExpect(jsonPath("$.genre").value("Стратегія"));
+    }
+
+    @Test
     void update_missing_returnsStructured404() throws Exception {
         when(boardGameService.update(any(), any(BoardGameRequest.class)))
                 .thenThrow(new BoardGameNotFoundException(999L));

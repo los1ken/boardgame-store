@@ -19,6 +19,9 @@ public class BoardGameSeeder implements ApplicationRunner {
 
     @Override
     public void run(ApplicationArguments args) {
+        if (!repository.findAll().isEmpty()) {
+            return;
+        }
         repository.save(new BoardGame(null, "Catan", "Kosmos", new BigDecimal("1899.00"),
                 3, 4, 75, new BigDecimal("2.30"), "/images/catan.jpg",
                 "Класична стратегія колонізації острова з торгівлею ресурсами.", "Стратегія"));

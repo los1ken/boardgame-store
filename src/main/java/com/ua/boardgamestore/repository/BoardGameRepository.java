@@ -15,4 +15,6 @@ public interface BoardGameRepository {
     BoardGame save(BoardGame boardGame);
 
     boolean deleteById(Long id);
+
+    void deleteAll();
 }

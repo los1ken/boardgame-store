@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: boardgame-store
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/boardgame}
+    username: ${SPRING_DATASOURCE_USERNAME:boardgame}
+    password: ${SPRING_DATASOURCE_PASSWORD:boardgame}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      # ПЗ 2.1: для навчання Hibernate сам створює/оновлює схему.
+      # У ПЗ 2.2 це замінить Liquibase + ddl-auto: validate.
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+    open-in-view: false
+
+server:
+  port: 8080

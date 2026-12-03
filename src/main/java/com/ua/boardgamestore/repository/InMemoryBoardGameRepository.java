@@ -1,6 +1,7 @@
 package com.ua.boardgamestore.repository;
 
 import com.ua.boardgamestore.domain.BoardGame;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
@@ -11,6 +12,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
 @Repository
+@Profile("inmemory")
 public class InMemoryBoardGameRepository implements BoardGameRepository {
 
     private final Map<Long, BoardGame> storage = new ConcurrentHashMap<>();
@@ -45,5 +47,11 @@ public class InMemoryBoardGameRepository implements BoardGameRepository {
     @Override
     public boolean deleteById(Long id) {
         return storage.remove(id) != null;
+    }
+
+    @Override
+    public void deleteAll() {
+        storage.clear();
+        sequence.set(0);
     }
 }

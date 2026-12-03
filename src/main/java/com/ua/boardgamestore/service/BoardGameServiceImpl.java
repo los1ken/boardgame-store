@@ -8,10 +8,12 @@ import com.ua.boardgamestore.web.dto.BoardGameCardDto;
 import com.ua.boardgamestore.web.dto.BoardGameDetailDto;
 import com.ua.boardgamestore.web.dto.BoardGameRequest;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
+@Transactional(readOnly = true)
 public class BoardGameServiceImpl implements BoardGameService {
 
     private final BoardGameRepository repository;
@@ -38,6 +40,7 @@ public class BoardGameServiceImpl implements BoardGameService {
     }
 
     @Override
+    @Transactional
     public BoardGameDetailDto create(BoardGameRequest request) {
         BoardGame boardGame = mapper.toDomain(request);
         boardGame.setId(null);
@@ -45,6 +48,7 @@ public class BoardGameServiceImpl implements BoardGameService {
     }
 
     @Override
+    @Transactional
     public BoardGameDetailDto update(Long id, BoardGameRequest request) {
         repository.findById(id).orElseThrow(() -> new BoardGameNotFoundException(id));
         BoardGame boardGame = mapper.toDomain(request);
@@ -53,6 +57,7 @@ public class BoardGameServiceImpl implements BoardGameService {
     }
 
     @Override
+    @Transactional
     public void delete(Long id) {
         if (!repository.deleteById(id)) {
             throw new BoardGameNotFoundException(id);

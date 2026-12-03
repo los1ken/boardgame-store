@@ -79,6 +79,39 @@ class BoardGameApiIntegrationTest extends AbstractIntegrationTest {
     }
 
     @Test
+    void pageEndpoint_returnsPageMetadataAndSortsByPrice() throws Exception {
+        givenGame("Дорога", "Стратегія", "3000.00");
+        givenGame("Дешева", "Стратегія", "500.00");
+        givenGame("Середня", "Стратегія", "1500.00");
+
+        mockMvc.perform(get("/api/board-games/page")
+                        .param("page", "0")
+                        .param("size", "2")
+                        .param("sort", "price")
+                        .param("direction", "asc"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content.length()").value(2))
+                .andExpect(jsonPath("$.totalElements").value(3))
+                .andExpect(jsonPath("$.totalPages").value(2))
+                .andExpect(jsonPath("$.content[0].title").value("Дешева"));
+    }
+
+    @Test
+    void discountedEndpoint_returnsOnlyCheapGames() throws Exception {
+        givenGame("Дорога", "Стратегія", "3000.00");
+        givenGame("Дешева", "Стратегія", "500.00");
+
+        mockMvc.perform(get("/api/board-games/discounted"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].title").value("Дешева"));
+
+        mockMvc.perform(get("/api/board-games/count").param("genre", "Стратегія"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.count").value(2));
+    }
+
+    @Test
     void getById_returnsGameWithDetails() throws Exception {
         long id = givenGame("Catan", "Стратегія", "1899.00");
 

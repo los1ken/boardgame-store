@@ -1,0 +1,175 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-seed-more-board-games
+      author: los1ken
+      changes:
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 13}
+              - column: {name: title, value: "Gloomhaven"}
+              - column: {name: publisher, value: "Cephalofair Games"}
+              - column: {name: price, valueNumeric: 3999.00}
+              - column: {name: min_players, valueNumeric: 1}
+              - column: {name: max_players, valueNumeric: 4}
+              - column: {name: playing_minutes, valueNumeric: 120}
+              - column: {name: complexity, valueNumeric: 3.80}
+              - column: {name: image_url, value: "/images/gloomhaven.jpg"}
+              - column: {name: description, value: "Кооперативна кампанія з тактичними боями та розвитком персонажів."}
+              - column: {name: genre, value: "Кампанія"}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 14}
+              - column: {name: title, value: "Scythe"}
+              - column: {name: publisher, value: "Stonemaier Games"}
+              - column: {name: price, valueNumeric: 2899.00}
+              - column: {name: min_players, valueNumeric: 1}
+              - column: {name: max_players, valueNumeric: 5}
+              - column: {name: playing_minutes, valueNumeric: 115}
+              - column: {name: complexity, valueNumeric: 3.10}
+              - column: {name: image_url, value: "/images/scythe.jpg"}
+              - column: {name: description, value: "Альтернативна історія Європи з мехами та контролем територій."}
+              - column: {name: genre, value: "Стратегія"}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 15}
+              - column: {name: title, value: "Everdell"}
+              - column: {name: publisher, value: "Starling Games"}
+              - column: {name: price, valueNumeric: 2299.00}
+              - column: {name: min_players, valueNumeric: 1}
+              - column: {name: max_players, valueNumeric: 4}
+              - column: {name: playing_minutes, valueNumeric: 80}
+              - column: {name: complexity, valueNumeric: 2.80}
+              - column: {name: image_url, value: "/images/everdell.jpg"}
+              - column: {name: description, value: "Розбудова лісового містечка для лісових мешканців."}
+              - column: {name: genre, value: "Стратегія"}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 16}
+              - column: {name: title, value: "Root"}
+              - column: {name: publisher, value: "Leder Games"}
+              - column: {name: price, valueNumeric: 2199.00}
+              - column: {name: min_players, valueNumeric: 2}
+              - column: {name: max_players, valueNumeric: 4}
+              - column: {name: playing_minutes, valueNumeric: 90}
+              - column: {name: complexity, valueNumeric: 3.00}
+              - column: {name: image_url, value: "/images/root.jpg"}
+              - column: {name: description, value: "Асиметрична боротьба за владу в лісі."}
+              - column: {name: genre, value: "Асиметрія"}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 17}
+              - column: {name: title, value: "Spirit Island"}
+              - column: {name: publisher, value: "Greater Than Games"}
+              - column: {name: price, valueNumeric: 2799.00}
+              - column: {name: min_players, valueNumeric: 1}
+              - column: {name: max_players, valueNumeric: 4}
+              - column: {name: playing_minutes, valueNumeric: 120}
+              - column: {name: complexity, valueNumeric: 3.50}
+              - column: {name: image_url, value: "/images/spirit-island.jpg"}
+              - column: {name: description, value: "Кооперативний захист острова від колонізаторів."}
+              - column: {name: genre, value: "Кооперативна"}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 18}
+              - column: {name: title, value: "Love Letter"}
+              - column: {name: publisher, value: "Z-Man Games"}
+              - column: {name: price, valueNumeric: 399.00}
+              - column: {name: min_players, valueNumeric: 2}
+              - column: {name: max_players, valueNumeric: 4}
+              - column: {name: playing_minutes, valueNumeric: 20}
+              - column: {name: complexity, valueNumeric: 1.20}
+              - column: {name: image_url, value: "/images/love-letter.jpg"}
+              - column: {name: description, value: "Мінімалістична карткова гра на дедукцію."}
+              - column: {name: genre, value: "Дедукція"}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 19}
+              - column: {name: title, value: "King of Tokyo"}
+              - column: {name: publisher, value: "IELLO"}
+              - column: {name: price, valueNumeric: 1199.00}
+              - column: {name: min_players, valueNumeric: 2}
+              - column: {name: max_players, valueNumeric: 6}
+              - column: {name: playing_minutes, valueNumeric: 30}
+              - column: {name: complexity, valueNumeric: 1.50}
+              - column: {name: image_url, value: "/images/king-of-tokyo.jpg"}
+              - column: {name: description, value: "Битва монстрів за трон Токіо з кубиками."}
+              - column: {name: genre, value: "Кубики"}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 20}
+              - column: {name: title, value: "Small World"}
+              - column: {name: publisher, value: "Days of Wonder"}
+              - column: {name: price, valueNumeric: 1599.00}
+              - column: {name: min_players, valueNumeric: 2}
+              - column: {name: max_players, valueNumeric: 5}
+              - column: {name: playing_minutes, valueNumeric: 80}
+              - column: {name: complexity, valueNumeric: 2.00}
+              - column: {name: image_url, value: "/images/small-world.jpg"}
+              - column: {name: description, value: "Фентезійні народи змагаються за території."}
+              - column: {name: genre, value: "Стратегія"}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 21}
+              - column: {name: title, value: "Hive"}
+              - column: {name: publisher, value: "Gen42 Games"}
+              - column: {name: price, valueNumeric: 899.00}
+              - column: {name: min_players, valueNumeric: 2}
+              - column: {name: max_players, valueNumeric: 2}
+              - column: {name: playing_minutes, valueNumeric: 20}
+              - column: {name: complexity, valueNumeric: 1.90}
+              - column: {name: image_url, value: "/images/hive.jpg"}
+              - column: {name: description, value: "Абстрактна гра з комахами без поля."}
+              - column: {name: genre, value: "Абстрактна"}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 22}
+              - column: {name: title, value: "Jaipur"}
+              - column: {name: publisher, value: "Space Cowboys"}
+              - column: {name: price, valueNumeric: 799.00}
+              - column: {name: min_players, valueNumeric: 2}
+              - column: {name: max_players, valueNumeric: 2}
+              - column: {name: playing_minutes, valueNumeric: 30}
+              - column: {name: complexity, valueNumeric: 1.60}
+              - column: {name: image_url, value: "/images/jaipur.jpg"}
+              - column: {name: description, value: "Дуель торговців на ринку спецій."}
+              - column: {name: genre, value: "Дуель"}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 23}
+              - column: {name: title, value: "The Crew"}
+              - column: {name: publisher, value: "KOSMOS"}
+              - column: {name: price, valueNumeric: 649.00}
+              - column: {name: min_players, valueNumeric: 3}
+              - column: {name: max_players, valueNumeric: 5}
+              - column: {name: playing_minutes, valueNumeric: 20}
+              - column: {name: complexity, valueNumeric: 1.70}
+              - column: {name: image_url, value: "/images/the-crew.jpg"}
+              - column: {name: description, value: "Кооперативна гра у взятки на космічну тему."}
+              - column: {name: genre, value: "Кооперативна"}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 24}
+              - column: {name: title, value: "Unstable Unicorns"}
+              - column: {name: publisher, value: "TeeTurtle"}
+              - column: {name: price, valueNumeric: 1099.00}
+              - column: {name: min_players, valueNumeric: 2}
+              - column: {name: max_players, valueNumeric: 8}
+              - column: {name: playing_minutes, valueNumeric: 30}
+              - column: {name: complexity, valueNumeric: 1.40}
+              - column: {name: image_url, value: "/images/unstable-unicorns.jpg"}
+              - column: {name: description, value: "Паті-гра про збирання армії єдинорогів."}
+              - column: {name: genre, value: "Паті"}
+        - sql:
+            sql: "alter table board_games alter column id restart with 25"

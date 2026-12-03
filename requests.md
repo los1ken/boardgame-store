@@ -45,3 +45,24 @@ curl -i -X DELETE http://localhost:8080/api/board-games/2
 ```bash
 curl -i http://localhost:8080/api/board-games/999
 ```
+
+## Пагінація з фільтром і сортуванням
+
+```bash
+curl "http://localhost:8080/api/board-games/page?page=0&size=5&sort=price&direction=asc&genre=Стратегія"
+```
+
+Відповідь містить `content`, `page`, `size`, `totalElements`, `totalPages`.
+
+## Знижки з представлення `board_games_discounted`
+
+```bash
+curl http://localhost:8080/api/board-games/discounted
+curl "http://localhost:8080/api/board-games/discounted/page?page=0&size=5&sort=price&direction=asc"
+```
+
+## Кількість ігор жанру через функцію БД
+
+```bash
+curl "http://localhost:8080/api/board-games/count?genre=Стратегія"
+```

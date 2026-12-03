@@ -8,11 +8,13 @@ spring:
     password: ${SPRING_DATASOURCE_PASSWORD:boardgame}
     driver-class-name: org.postgresql.Driver
 
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
   jpa:
     hibernate:
-      # ПЗ 2.1: для навчання Hibernate сам створює/оновлює схему.
-      # У ПЗ 2.2 це замінить Liquibase + ddl-auto: validate.
-      ddl-auto: update
+      # ПЗ 2.2: схему створює Liquibase, Hibernate лише перевіряє відповідність.
+      ddl-auto: validate
     properties:
       hibernate:
         format_sql: true

@@ -8,6 +8,10 @@ Backend магазину настільних ігор на Spring Boot 3.4.13, 
 | --- | --- | --- |
 | `GET` | `/api/board-games` | перелік карток ігор |
 | `GET` | `/api/board-games?genre=Стратегія` | фільтр за жанром |
+| `GET` | `/api/board-games/page` | пагінація, фільтр і сортування |
+| `GET` | `/api/board-games/discounted` | знижки з представлення БД |
+| `GET` | `/api/board-games/discounted/page` | пагінація знижок |
+| `GET` | `/api/board-games/count?genre=...` | підрахунок через функцію БД |
 | `GET` | `/api/board-games/{id}` | гра з повними деталями |
 | `POST` | `/api/board-games` | створення гри, `201` |
 | `PUT` | `/api/board-games/{id}` | оновлення гри, `200` або `404` |
@@ -34,9 +38,22 @@ Backend магазину настільних ігор на Spring Boot 3.4.13, 
 Не покрито навмисно: помилки `500` і некоректний JSON (Malformed JSON) — це загальні
 механізми Spring MVC, а не бізнес-логіка застосунку; їх перевірка не входить до ПЗ 1.5.
 
+## База даних (ПЗ 2.1–2.2)
+
+- PostgreSQL 16 піднімається через `docker compose up -d postgres`.
+- Hibernate працює з `ddl-auto: validate`: схему створює Liquibase, а не Hibernate.
+- Міграції лежать у `src/main/resources/db/changelog/`:
+  - `001-create-board-games.yaml` — таблиця `board_games`;
+  - `002-seed-board-games.yaml` — перші 12 ігор;
+  - `003-view-and-function.yaml` — представлення `board_games_discounted` і функція `count_board_games_by_genre(text)`;
+  - `004-seed-more-board-games.yaml` — ще 12 ігор (усього 24) і `restart with 25` для identity.
+- Файли changeSet-ів не можна редагувати після застосування: Liquibase зберігає контрольні суми й падає з `checksum mismatch`. Зміни оформлюються новим changeSet-ом.
+- Інтеграційні тести піднімають власний PostgreSQL через Testcontainers, тому локальна БД для `./mvnw test` не потрібна.
+
 ## Запуск
 
 ```bash
+docker compose up -d postgres
 JAVA_HOME=$(/usr/libexec/java_home -v 21) ./mvnw spring-boot:run
 JAVA_HOME=$(/usr/libexec/java_home -v 21) ./mvnw test
 ```

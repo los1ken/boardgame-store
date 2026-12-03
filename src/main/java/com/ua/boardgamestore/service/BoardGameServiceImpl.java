@@ -7,6 +7,9 @@ import com.ua.boardgamestore.service.mapper.BoardGameMapper;
 import com.ua.boardgamestore.web.dto.BoardGameCardDto;
 import com.ua.boardgamestore.web.dto.BoardGameDetailDto;
 import com.ua.boardgamestore.web.dto.BoardGameRequest;
+import com.ua.boardgamestore.web.dto.PageDto;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -30,6 +33,34 @@ public class BoardGameServiceImpl implements BoardGameService {
                 ? repository.findAll()
                 : repository.findByGenre(genre);
         return games.stream().map(mapper::toCard).toList();
+    }
+
+    @Override
+    public PageDto<BoardGameCardDto> findPage(String genre, Pageable pageable) {
+        Page<BoardGameCardDto> page = repository.searchPage(genre, pageable).map(mapper::toCard);
+        return PageDto.from(page);
+    }
+
+    @Override
+    public List<BoardGameCardDto> findDiscounted() {
+        return repository.findDiscounted().stream()
+                .map(this::toCard)
+                .toList();
+    }
+
+    @Override
+    public PageDto<BoardGameCardDto> findDiscountedPage(Pageable pageable) {
+        return PageDto.from(repository.findDiscountedPage(pageable).map(this::toCard));
+    }
+
+    @Override
+    public long countByGenre(String genre) {
+        return repository.countByGenreFunction(genre);
+    }
+
+    private BoardGameCardDto toCard(BoardGameRepository.DiscountedRow row) {
+        return new BoardGameCardDto(row.id(), row.title(), row.publisher(), row.price(),
+                row.minPlayers(), row.maxPlayers(), row.imageUrl());
     }
 
     @Override

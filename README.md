@@ -16,6 +16,8 @@ Backend магазину настільних ігор на Spring Boot 3.4.13, 
 | `GET` | `/api/board-games/{id}` | гра з повними деталями |
 | `GET` | `/api/board-games/{id}/reviews` | відгуки гри з MongoDB |
 | `POST` | `/api/board-games/{id}/reviews` | додати відгук, `201` або `404` |
+| `POST` | `/api/reviews/{reviewId}/replies` | додати вкладену відповідь, `201` або `404` |
+| `GET` | `/api/reviews/by-reply-author?author=...` | відгуки, що мають відповідь цього автора |
 | `DELETE` | `/api/reviews/{reviewId}` | видалити відгук, `204` або `404` |
 | `POST` | `/api/board-games` | створення гри, `201` |
 | `PUT` | `/api/board-games/{id}` | оновлення гри, `200` або `404` |
@@ -71,10 +73,12 @@ Backend магазину настільних ігор на Spring Boot 3.4.13, 
 - Це **polyglot persistence**: кожен тип даних зберігається там, де його зручніше обробляти.
 - Зв'язок `Review.gameId` → `BoardGame.id` — **не зовнішній ключ БД**, а звичайне поле. Узгодженість забезпечує код: сервіс відгуків перевіряє існування гри в PostgreSQL перед створенням документа (`404`, якщо гри немає).
 - CRUD: `GET`/`POST` під-ресурсу `/api/board-games/{id}/reviews` і `DELETE /api/reviews/{reviewId}`; видалення неіснуючого відгуку повертає `404`.
+- **Вкладені документи (`replies`)**: відповіді на відгук лежать масивом усередині того самого документа `Review`, а не в окремій колекції чи таблиці. Це показує ключову перевагу документної моделі — вкладену структуру зберігають одним документом без `JOIN`. Додаються через `POST /api/reviews/{reviewId}/replies` (`201` або `404`).
+- **Запит за вкладеним полем**: похідний метод `findByRepliesAuthorIgnoreCase` знаходить відгуки, у яких є відповідь певного автора; назовні — `GET /api/reviews/by-reply-author?author=...`. Spring Data MongoDB сам будує запит за шляхом `replies.author`.
 
 ## Тести репозиторію (ПЗ 2.5)
 
-- `BoardGameJpaRepositoryDataJpaTest` — `@DataJpaTest` + `@AutoConfigureTestDatabase(replace = NONE)` + Testcontainers PostgreSQL: перевіряє пагінацію (25 записів, `size=10`), фільтр за жанром і FTS (слово `Catan` знаходиться, підрядок `Cat` — ні).
+- `BoardGameJpaRepositoryDataJpaTest` — `@DataJpaTest` + `@AutoConfigureTestDatabase(replace = NONE)` + Testcontainers PostgreSQL: перевіряє пагінацію (25 записів, `size=10`), фільтр за жанром і FTS (слово `Catan` знаходиться, підрядок `Cat` — ні). Окремий тест `search_ordersByRelevance_tsRank` перевіряє, що релевантніший запис (слово частіше) стоїть вище — тобто `ts_rank` справді впорядковує результати.
 - Тести автономні: `@DataJpaTest` відкочує транзакцію, а `@BeforeEach` прибирає стартовий сід у межах транзакції, тож кожен тест бачить лише власні дані.
 - N+1 у поточній моделі відсутній: `BoardGame` не має JPA-зв'язків, лише скалярні поля. Якби з'явився зв'язок (наприклад, `Publisher`), його слід було б підвантажувати через `@EntityGraph(attributePaths = ...)` або `fetch join`.
 

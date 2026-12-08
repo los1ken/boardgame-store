@@ -8,4 +8,6 @@ import java.util.List;
 public interface ReviewRepository extends MongoRepository<Review, String> {
 
     List<Review> findByGameIdOrderByCreatedAtDesc(Long gameId);
+
+    List<Review> findByRepliesAuthorIgnoreCase(String author);
 }

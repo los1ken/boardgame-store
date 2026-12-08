@@ -5,6 +5,7 @@ import com.ua.boardgamestore.AbstractIntegrationTest;
 import com.ua.boardgamestore.repository.BoardGameRepository;
 import com.ua.boardgamestore.repository.mongo.ReviewRepository;
 import com.ua.boardgamestore.web.dto.BoardGameRequest;
+import com.ua.boardgamestore.web.dto.ReviewReplyRequest;
 import com.ua.boardgamestore.web.dto.ReviewRequest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -65,6 +66,14 @@ class ReviewApiIntegrationTest extends AbstractIntegrationTest {
                 .andExpect(status().isCreated())
                 .andReturn().getResponse().getContentAsString();
         return objectMapper.readTree(body).get("id").asText();
+    }
+
+    private void givenReply(String reviewId, String author) throws Exception {
+        mockMvc.perform(post("/api/reviews/" + reviewId + "/replies")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(
+                                new ReviewReplyRequest(author, "Текст відповіді"))))
+                .andExpect(status().isCreated());
     }
 
     @Test
@@ -129,6 +138,64 @@ class ReviewApiIntegrationTest extends AbstractIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(
                                 new ReviewRequest("Гравець", 9, "Текст"))))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.details").isArray());
+    }
+
+    @Test
+    void addReply_isStoredAsNestedDocumentInsideReview() throws Exception {
+        long gameId = givenGame("Catan");
+        String reviewId = givenReview(gameId, "Олена", 5);
+
+        mockMvc.perform(post("/api/reviews/" + reviewId + "/replies")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(
+                                new ReviewReplyRequest("Іван", "Погоджуюсь"))))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id").value(reviewId))
+                .andExpect(jsonPath("$.replies.length()").value(1))
+                .andExpect(jsonPath("$.replies[0].author").value("Іван"))
+                .andExpect(jsonPath("$.replies[0].text").value("Погоджуюсь"));
+
+        mockMvc.perform(get("/api/board-games/" + gameId + "/reviews"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].replies[0].author").value("Іван"));
+    }
+
+    @Test
+    void findByReplyAuthor_returnsOnlyReviewsWithSuchReply() throws Exception {
+        long firstGame = givenGame("Catan");
+        long secondGame = givenGame("Azul");
+        String firstReview = givenReview(firstGame, "Олена", 5);
+        String secondReview = givenReview(secondGame, "Богдан", 4);
+        givenReply(firstReview, "Ivan");
+        givenReply(secondReview, "Maria");
+
+        mockMvc.perform(get("/api/reviews/by-reply-author").param("author", "ivan"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].id").value(firstReview));
+    }
+
+    @Test
+    void addReply_missingReview_returns404() throws Exception {
+        mockMvc.perform(post("/api/reviews/does-not-exist/replies")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(
+                                new ReviewReplyRequest("Іван", "Текст"))))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.status").value(404));
+    }
+
+    @Test
+    void addReply_blankAuthor_returns400() throws Exception {
+        long gameId = givenGame("Catan");
+        String reviewId = givenReview(gameId, "Олена", 5);
+
+        mockMvc.perform(post("/api/reviews/" + reviewId + "/replies")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(
+                                new ReviewReplyRequest(" ", "Текст"))))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.details").isArray());
     }

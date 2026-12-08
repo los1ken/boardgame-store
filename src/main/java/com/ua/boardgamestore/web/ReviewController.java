@@ -2,6 +2,7 @@ package com.ua.boardgamestore.web;
 
 import com.ua.boardgamestore.service.ReviewService;
 import com.ua.boardgamestore.web.dto.ReviewDto;
+import com.ua.boardgamestore.web.dto.ReviewReplyRequest;
 import com.ua.boardgamestore.web.dto.ReviewRequest;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -12,6 +13,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -36,6 +38,17 @@ public class ReviewController {
     @ResponseStatus(HttpStatus.CREATED)
     public ReviewDto create(@PathVariable Long gameId, @Valid @RequestBody ReviewRequest request) {
         return reviewService.create(gameId, request);
+    }
+
+    @PostMapping("/reviews/{reviewId}/replies")
+    @ResponseStatus(HttpStatus.CREATED)
+    public ReviewDto addReply(@PathVariable String reviewId, @Valid @RequestBody ReviewReplyRequest request) {
+        return reviewService.addReply(reviewId, request);
+    }
+
+    @GetMapping("/reviews/by-reply-author")
+    public List<ReviewDto> byReplyAuthor(@RequestParam String author) {
+        return reviewService.findByReplyAuthor(author);
     }
 
     @DeleteMapping("/reviews/{reviewId}")

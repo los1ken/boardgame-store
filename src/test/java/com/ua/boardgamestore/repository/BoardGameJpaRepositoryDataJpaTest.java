@@ -87,4 +87,19 @@ class BoardGameJpaRepositoryDataJpaTest {
                 .containsExactly("Catan");
         assertThat(repository.searchFullText("Cat")).isEmpty();
     }
+
+    @Test
+    void search_ordersByRelevance_tsRank() {
+        repository.save(new BoardGame(null, "Catan Catan", "Видавець", new BigDecimal("1899.00"),
+                2, 4, 60, new BigDecimal("2.00"), "/images/test.jpg",
+                "Catan Catan класика", "Стратегія"));
+        repository.save(new BoardGame(null, "Azul", "Видавець", new BigDecimal("1499.00"),
+                2, 4, 45, new BigDecimal("1.80"), "/images/test.jpg",
+                "Опис Catan одного разу", "Абстрактна"));
+        repository.flush();
+
+        assertThat(repository.searchFullText("Catan"))
+                .extracting(BoardGame::getTitle)
+                .containsExactly("Catan Catan", "Azul");
+    }
 }

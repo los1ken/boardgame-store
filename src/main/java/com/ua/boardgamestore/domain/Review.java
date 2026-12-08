@@ -4,6 +4,8 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 
 @Document("reviews")
 public class Review {
@@ -20,6 +22,8 @@ public class Review {
     private String text;
 
     private Instant createdAt;
+
+    private List<ReviewReply> replies = new ArrayList<>();
 
     public Review() {
     }
@@ -78,5 +82,17 @@ public class Review {
 
     public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public List<ReviewReply> getReplies() {
+        return replies;
+    }
+
+    public void setReplies(List<ReviewReply> replies) {
+        this.replies = replies == null ? new ArrayList<>() : replies;
+    }
+
+    public void addReply(ReviewReply reply) {
+        this.replies.add(reply);
     }
 }

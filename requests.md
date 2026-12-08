@@ -94,3 +94,29 @@ curl -i -X POST http://localhost:8080/api/board-games/1/reviews \
 # видалення відгуку — очікується 204, повторне — 404
 curl -i -X DELETE http://localhost:8080/api/reviews/<reviewId>
 ```
+
+## Вкладені відповіді на відгук (MongoDB)
+
+```bash
+# додати відповідь усередину документа відгуку — очікується 201
+# (у відповіді буде масив replies зі щойно доданим елементом)
+curl -i -X POST http://localhost:8080/api/reviews/<reviewId>/replies \
+  -H "Content-Type: application/json" \
+  -d '{"author":"Іван","text":"Погоджуюсь, гра чудова!"}'
+
+# неіснуючий відгук — очікується 404
+curl -i -X POST http://localhost:8080/api/reviews/does-not-exist/replies \
+  -H "Content-Type: application/json" \
+  -d '{"author":"Іван","text":"Текст"}'
+
+# порожній автор — очікується 400
+curl -i -X POST http://localhost:8080/api/reviews/<reviewId>/replies \
+  -H "Content-Type: application/json" \
+  -d '{"author":" ","text":"Текст"}'
+
+# перелік відгуків показує вкладені replies
+curl http://localhost:8080/api/board-games/1/reviews
+
+# запит за вкладеним полем: відгуки, де є відповідь автора (без урахування регістру)
+curl "http://localhost:8080/api/reviews/by-reply-author?author=Іван"
+```

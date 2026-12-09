@@ -1,0 +1,50 @@
+package com.ua.boardgamestore.service;
+
+import com.ua.boardgamestore.domain.Review;
+import com.ua.boardgamestore.exception.BoardGameNotFoundException;
+import com.ua.boardgamestore.repository.BoardGameRepository;
+import com.ua.boardgamestore.repository.mongo.ReviewRepository;
+import com.ua.boardgamestore.web.dto.ReviewDto;
+import com.ua.boardgamestore.web.dto.ReviewRequest;
+import org.springframework.stereotype.Service;
+
+import java.time.Instant;
+import java.util.List;
+
+@Service
+public class ReviewServiceImpl implements ReviewService {
+
+    private final ReviewRepository reviewRepository;
+    private final BoardGameRepository boardGameRepository;
+
+    public ReviewServiceImpl(ReviewRepository reviewRepository, BoardGameRepository boardGameRepository) {
+        this.reviewRepository = reviewRepository;
+        this.boardGameRepository = boardGameRepository;
+    }
+
+    @Override
+    public List<ReviewDto> findByGameId(Long gameId) {
+        requireGame(gameId);
+        return reviewRepository.findByGameIdOrderByCreatedAtDesc(gameId).stream()
+                .map(this::toDto)
+                .toList();
+    }
+
+    @Override
+    public ReviewDto create(Long gameId, ReviewRequest request) {
+        requireGame(gameId);
+        Review review = new Review(gameId, request.author(), request.rating(), request.text(), Instant.now());
+        return toDto(reviewRepository.save(review));
+    }
+
+    private void requireGame(Long gameId) {
+        if (boardGameRepository.findById(gameId).isEmpty()) {
+            throw new BoardGameNotFoundException(gameId);
+        }
+    }
+
+    private ReviewDto toDto(Review review) {
+        return new ReviewDto(review.getId(), review.getGameId(), review.getAuthor(),
+                review.getRating(), review.getText(), review.getCreatedAt());
+    }
+}

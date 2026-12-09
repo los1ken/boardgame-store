@@ -1,0 +1,173 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-seed-board-games
+      author: los1ken
+      changes:
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 1}
+              - column: {name: title, value: "Catan"}
+              - column: {name: publisher, value: "Kosmos"}
+              - column: {name: price, valueNumeric: 1899.00}
+              - column: {name: min_players, valueNumeric: 3}
+              - column: {name: max_players, valueNumeric: 4}
+              - column: {name: playing_minutes, valueNumeric: 75}
+              - column: {name: complexity, valueNumeric: 2.30}
+              - column: {name: image_url, value: "/images/catan.jpg"}
+              - column: {name: description, value: "Класична стратегія про колонізацію безлюдного острова."}
+              - column: {name: genre, value: "Стратегія"}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 2}
+              - column: {name: title, value: "Ticket to Ride"}
+              - column: {name: publisher, value: "Days of Wonder"}
+              - column: {name: price, valueNumeric: 1699.00}
+              - column: {name: min_players, valueNumeric: 2}
+              - column: {name: max_players, valueNumeric: 5}
+              - column: {name: playing_minutes, valueNumeric: 60}
+              - column: {name: complexity, valueNumeric: 1.90}
+              - column: {name: image_url, value: "/images/ticket-to-ride.jpg"}
+              - column: {name: description, value: "Будуйте залізничні маршрути та збирайте картки потягів."}
+              - column: {name: genre, value: "Подорожі"}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 3}
+              - column: {name: title, value: "Azul"}
+              - column: {name: publisher, value: "Next Move Games"}
+              - column: {name: price, valueNumeric: 1499.00}
+              - column: {name: min_players, valueNumeric: 2}
+              - column: {name: max_players, valueNumeric: 4}
+              - column: {name: playing_minutes, valueNumeric: 35}
+              - column: {name: complexity, valueNumeric: 1.80}
+              - column: {name: image_url, value: "/images/azul.jpg"}
+              - column: {name: description, value: "Абстрактна гра про викладання плиток у візерунки."}
+              - column: {name: genre, value: "Абстрактна"}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 4}
+              - column: {name: title, value: "Wingspan"}
+              - column: {name: publisher, value: "Stonemaier Games"}
+              - column: {name: price, valueNumeric: 2499.00}
+              - column: {name: min_players, valueNumeric: 1}
+              - column: {name: max_players, valueNumeric: 5}
+              - column: {name: playing_minutes, valueNumeric: 70}
+              - column: {name: complexity, valueNumeric: 2.40}
+              - column: {name: image_url, value: "/images/wingspan.jpg"}
+              - column: {name: description, value: "Збирайте птахів у власний заповідник та розвивайте екосистему."}
+              - column: {name: genre, value: "Птахівництво"}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 5}
+              - column: {name: title, value: "Carcassonne"}
+              - column: {name: publisher, value: "Asmodee"}
+              - column: {name: price, valueNumeric: 1299.00}
+              - column: {name: min_players, valueNumeric: 2}
+              - column: {name: max_players, valueNumeric: 5}
+              - column: {name: playing_minutes, valueNumeric: 45}
+              - column: {name: complexity, valueNumeric: 1.70}
+              - column: {name: image_url, value: "/images/carcassonne.jpg"}
+              - column: {name: description, value: "Викладайте плитки та захоплюйте території середньовічного міста."}
+              - column: {name: genre, value: "Пазл"}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 6}
+              - column: {name: title, value: "Мафія"}
+              - column: {name: publisher, value: "Mafa"}
+              - column: {name: price, valueNumeric: 999.00}
+              - column: {name: min_players, valueNumeric: 5}
+              - column: {name: max_players, valueNumeric: 10}
+              - column: {name: playing_minutes, valueNumeric: 30}
+              - column: {name: complexity, valueNumeric: 1.50}
+              - column: {name: image_url, value: "/images/mafia.jpg"}
+              - column: {name: description, value: "Соціальна гра на дедукцію та пошук мафії серед мирних жителів."}
+              - column: {name: genre, value: "Дедукція"}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 7}
+              - column: {name: title, value: "Dixit"}
+              - column: {name: publisher, value: "Libellud"}
+              - column: {name: price, valueNumeric: 1399.00}
+              - column: {name: min_players, valueNumeric: 3}
+              - column: {name: max_players, valueNumeric: 6}
+              - column: {name: playing_minutes, valueNumeric: 30}
+              - column: {name: complexity, valueNumeric: 1.20}
+              - column: {name: image_url, value: "/images/dixit.jpg"}
+              - column: {name: description, value: "Асоціативна гра з атмосферними ілюстраціями."}
+              - column: {name: genre, value: "Асоціативна"}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 8}
+              - column: {name: title, value: "Splendor"}
+              - column: {name: publisher, value: "Space Cowboys"}
+              - column: {name: price, valueNumeric: 1599.00}
+              - column: {name: min_players, valueNumeric: 2}
+              - column: {name: max_players, valueNumeric: 4}
+              - column: {name: playing_minutes, valueNumeric: 30}
+              - column: {name: complexity, valueNumeric: 1.90}
+              - column: {name: image_url, value: "/images/splendor.jpg"}
+              - column: {name: description, value: "Збирайте дорогоцінні камені та розвивайте торгову імперію."}
+              - column: {name: genre, value: "Стратегія"}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 9}
+              - column: {name: title, value: "Terraforming Mars"}
+              - column: {name: publisher, value: "Stronghold Games"}
+              - column: {name: price, valueNumeric: 2699.00}
+              - column: {name: min_players, valueNumeric: 1}
+              - column: {name: max_players, valueNumeric: 5}
+              - column: {name: playing_minutes, valueNumeric: 120}
+              - column: {name: complexity, valueNumeric: 3.20}
+              - column: {name: image_url, value: "/images/terraforming-mars.jpg"}
+              - column: {name: description, value: "Тераформуйте Марс разом із корпораціями-суперниками."}
+              - column: {name: genre, value: "Стратегія"}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 10}
+              - column: {name: title, value: "Dobble"}
+              - column: {name: publisher, value: "Asmodee"}
+              - column: {name: price, valueNumeric: 499.00}
+              - column: {name: min_players, valueNumeric: 2}
+              - column: {name: max_players, valueNumeric: 8}
+              - column: {name: playing_minutes, valueNumeric: 15}
+              - column: {name: complexity, valueNumeric: 1.10}
+              - column: {name: image_url, value: "/images/dobble.jpg"}
+              - column: {name: description, value: "Швидка гра на реакцію та уважність."}
+              - column: {name: genre, value: "Реакція"}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 11}
+              - column: {name: title, value: "7 Wonders"}
+              - column: {name: publisher, value: "Repos Production"}
+              - column: {name: price, valueNumeric: 1799.00}
+              - column: {name: min_players, valueNumeric: 3}
+              - column: {name: max_players, valueNumeric: 7}
+              - column: {name: playing_minutes, valueNumeric: 30}
+              - column: {name: complexity, valueNumeric: 2.00}
+              - column: {name: image_url, value: "/images/7-wonders.jpg"}
+              - column: {name: description, value: "Розбудовуйте стародавні цивілізації та зводьте дива світу."}
+              - column: {name: genre, value: "Стратегія"}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 12}
+              - column: {name: title, value: "Pandemic"}
+              - column: {name: publisher, value: "Z-Man Games"}
+              - column: {name: price, valueNumeric: 1499.00}
+              - column: {name: min_players, valueNumeric: 2}
+              - column: {name: max_players, valueNumeric: 4}
+              - column: {name: playing_minutes, valueNumeric: 45}
+              - column: {name: complexity, valueNumeric: 2.10}
+              - column: {name: image_url, value: "/images/pandemic.jpg"}
+              - column: {name: description, value: "Кооперативна гра про порятунок світу від епідемій."}
+              - column: {name: genre, value: "Кооперативна"}

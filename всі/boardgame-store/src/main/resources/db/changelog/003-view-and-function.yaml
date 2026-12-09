@@ -1,0 +1,18 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-view-and-function
+      author: los1ken
+      changes:
+        - createView:
+            viewName: board_games_discounted
+            replaceIfExists: true
+            selectQuery: "select id, title, publisher, price, min_players, max_players, image_url from board_games where price < 1500"
+        - sql:
+            splitStatements: false
+            sql: |
+              create or replace function count_board_games_by_genre(cat text)
+              returns bigint
+              language sql
+              as $$
+                select count(*) from board_games where genre = cat;
+              $$;
